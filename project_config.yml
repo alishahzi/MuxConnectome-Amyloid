@@ -1,0 +1,72 @@
+# Paths resolve from the project folder containing MultiplexConnectome_Amyloid_Prediction/, data/ and outputs/.
+# Here, data_root points to the parent of MultiplexConnectome_Amyloid_Prediction/.
+
+paths:
+  data_root: ..
+  cohort_file: data/data_adni_T1wPETDTI.xlsx
+  cohort_sheet: data_T1wPETDTI
+  nos_dir: data/DWI_connectome
+  scalar_dir: data/microstructure_connectomes
+  node_labels_file: data/DK_Connectome_labels.xlsx
+  node_labels_sheet: DK84_connectome_labels   # MRtrix3 fs_default order used by the connectome files
+  dwi_qc_file: data/qc_dwi_preprocessing.csv
+  dwi_subjects_file: data/dti_subject_list.tsv
+  outputs: outputs
+  default_run: final
+
+columns:
+  subject_id: Subject_ID
+  session_id: session_id
+  diagnosis: diagnosis
+  mri_qc: use_MRI_qc
+  dwi_available: has_dwi_connectome
+  amyloid_status: Amyloid_Status
+  amyloid_evidence: Amyloid_Evidence_Source
+  icv: MRI_sc_EstimatedTotalIntraCranialVol
+  age: age
+  sex: sex
+  apoe4: APOE4_carrier
+  mmse: mmse_bl
+
+labels:
+  positive: A+
+  negative: A-
+  # Amyloid status must be established by PET or CSF.
+  accepted_evidence:
+    - PET (AV45/PiB)
+    - CSF_Elecsys_Abeta42
+
+predictors:
+  plasma:
+    - Plasma_pTau217
+    - Plasma_Abeta42
+    - Plasma_Abeta40
+    - Plasma_Abeta42_40_ratio
+    - Plasma_NfL
+    - Plasma_GFAP
+  demographic:
+    - age
+    - sex
+    - APOE4_carrier
+
+connectome:
+  streamline_threshold: 1.0
+  scalar_metrics:            # layer name: file metric tag
+    FA: FA
+    MD: MD
+    RD: RD
+    AxD: AD
+
+cv:
+  seed: 42
+  outer_folds: 5
+  inner_folds: 3
+
+statistics:
+  n_boot: 1000
+  seed: 42
+  calibration_bins: 10
+  decision_thresholds: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90]
+  risk_shift_stable: 0.02
+  permutation_repeats: 10
+  top_features: 50

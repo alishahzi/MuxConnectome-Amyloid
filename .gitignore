@@ -1,0 +1,45 @@
+# Operating system files
+.DS_Store
+._*
+Thumbs.db
+
+# Python caches and build files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Local environments and credentials
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Local inputs and generated results
+/data/
+/outputs/
+.active_run
+*.joblib
+
+# Editor and temporary files
+.idea/
+.vscode/
+.ipynb_checkpoints/
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Manuscript reporting (figures and tables), kept local
+scripts/m11_figures.py
+scripts/m12_results_tables.py
+scripts/m13_supplement_tables.py
+figure_scripts/
