@@ -24,11 +24,11 @@ from scripts.m05_train_models import estimator_and_grid
 
 BASELINES = {
     "nos": "Structural connectome (NOS)",
-    "msn": "MSN layer",
+    "msn": "IMSL",
     "mux_nocoupling": "MuxConnectome without coupling",
     "plasma_d_morph": "Plasma + D + morphometry",
 }
-SHORT = {"nos": "NOS", "msn": "MSN", "mux_nocoupling": "M-noCoup", "plasma_d_morph": "PD+Morph"}
+SHORT = {"nos": "NOS", "msn": "IMSL", "mux_nocoupling": "M-noCoup", "plasma_d_morph": "PD+Morph"}
 # Evaluated model minus reference.
 CONTRASTS = [("nos", "mux"), ("msn", "mux"), ("mux_nocoupling", "mux"),
              ("plasma_d_morph", "plasma_d"), ("full", "plasma_d_morph")]

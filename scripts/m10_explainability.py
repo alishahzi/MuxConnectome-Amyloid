@@ -31,7 +31,7 @@ def family(feature: str, cfg: dict) -> str:
     if feature.startswith("CONN_MULTIPLEX_"):
         return "Cross-layer coupling"
     if feature.startswith("CONN_MSN_"):
-        return "MSN layer"
+        return "IMSL layer"
     if feature.startswith("CONN_"):
         return "dMRI layers"
     return "Other"
